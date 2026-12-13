@@ -26,10 +26,10 @@ jobs:
       - name: Run Application Tests
         run: npm test
 
-      - name: Login to Docker Hub
-        uses: docker/login-action@v3
+           - name: Login to Docker Hub
+        uses: docker/login-action@v4
         with:
-          username: YOUR_DOCKERHUB_USERNAME
+          username: hikanishk
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Build and Push Docker Image
@@ -37,4 +37,4 @@ jobs:
         with:
           context: .
           push: true
-          tags: YOUR_DOCKERHUB_USERNAME/devops-automation-demo:latest
+         tags: hikanishk/devops-automation-demo:latest
